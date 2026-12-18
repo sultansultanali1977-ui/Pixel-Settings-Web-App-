@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#131314" id="meta-theme-color" />
+  <title>Settings • Google Pixel (cheetah)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter for authentic Google Sans / Material 3 geometric look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Material Symbols Outlined for authentic Android 16 / Pixel icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+
+  <style>
+    /* Material 3 Expressive Dynamic Color Tokens */
+    :root {
+      --md-surface: #131314;
+      --md-surface-container: #1E1F20;
+      --md-surface-container-high: #28292A;
+      --md-on-surface: #E3E3E3;
+      --md-on-surface-variant: #C4C7C5;
+      --md-outline: #444746;
+      --md-primary: #A8C7FA;
+      --md-on-primary: #062E6F;
+      --md-primary-container: #0842A0;
+      --md-on-primary-container: #D3E3FD;
+      --md-secondary-container: #333537;
+      --md-on-secondary-container: #E3E3E3;
+      --md-ripple: rgba(255, 255, 255, 0.08);
+      --screen-brightness: 1;
+    }
+
+    body.light-mode {
+      --md-surface: #F0F4F9;
+      --md-surface-container: #FFFFFF;
+      --md-surface-container-high: #E9EEF6;
+      --md-on-surface: #1F1F1F;
+      --md-on-surface-variant: #444746;
+      --md-outline: #C4C7C5;
+      --md-primary: #0B57D0;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #D3E3FD;
+      --md-on-primary-container: #041E49;
+      --md-secondary-container: #E1E3E1;
+      --md-on-secondary-container: #1F1F1F;
+      --md-ripple: rgba(0, 0, 0, 0.06);
+    }
+
+    /* Palette Overrides */
+    body[data-palette="sky"] {
+      --md-primary: #A8C7FA;
+      --md-on-primary: #062E6F;
+      --md-primary-container: #0842A0;
+      --md-on-primary-container: #D3E3FD;
+    }
+    body.light-mode[data-palette="sky"] {
+      --md-primary: #0B57D0;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #D3E3FD;
+      --md-on-primary-container: #041E49;
+    }
+
+    body[data-palette="mint"] {
+      --md-primary: #A6F2D1;
+      --md-on-primary: #003826;
+      --md-primary-container: #005138;
+      --md-on-primary-container: #C2F8E0;
+    }
+    body.light-mode[data-palette="mint"] {
+      --md-primary: #006C4C;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #A6F2D1;
+      --md-on-primary-container: #002114;
+    }
+
+    body[data-palette="lavender"] {
+      --md-primary: #D3BCFD;
+      --md-on-primary: #381E72;
+      --md-primary-container: #4F378B;
+      --md-on-primary-container: #EADDFF;
+    }
+    body.light-mode[data-palette="lavender"] {
+      --md-primary: #6750A4;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #EADDFF;
+      --md-on-primary-container: #21005D;
+    }
+
+    body[data-palette="peach"] {
+      --md-primary: #FFB59D;
+      --md-on-primary: #5A1B00;
+      --md-primary-container: #7F2B07;
+      --md-on-primary-container: #FFDBCF;
+    }
+    body.light-mode[data-palette="peach"] {
+      --md-primary: #9E3E16;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #FFDBCF;
+      --md-on-primary-container: #380D00;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    input[type="text"] {
+      user-select: text;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    #brightness-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: calc(1 - var(--screen-brightness));
+      transition: opacity 0.1s linear;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* Pixel Rounded Card Containers */
+    .pixel-card {
+      background-color: var(--md-surface-container);
+      border-radius: 26px;
+      overflow: hidden;
+      transition: background-color 0.28s ease, transform 0.15s ease;
+    }
+
+    .pixel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.15s ease;
+    }
+
+    .pixel-row:active {
+      background-color: var(--md-ripple);
+    }
+
+    .pixel-divider {
+      height: 1px;
+      background-color: var(--md-surface);
+      margin: 0;
+      opacity: 0.65;
+    }
+
+    /* Authentic Material 3 Pill Switch with Check/Cross inside thumb */
+    .m3-switch {
+      position: relative;
+      width: 52px;
+      height: 32px;
+      border-radius: 999px;
+      background-color: var(--md-surface-container-high);
+      border: 2px solid var(--md-outline);
+      transition: all 0.22s cubic-bezier(0.2, 0, 0, 1);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .m3-switch.checked {
+      background-color: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+
+    .m3-switch-thumb {
+      position: absolute;
+      top: 50%;
+      left: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--md-outline);
+      transform: translateY(-50%);
+      transition: all 0.22s cubic-bezier(0.2, 0, 0, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-surface-container);
+    }
+
+    .m3-switch.checked .m3-switch-thumb {
+      left: 22px;
+      width: 24px;
+      height: 24px;
+      background-color: var(--md-on-primary);
+      color: var(--md-primary);
+    }
+
+    .m3-switch-thumb svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .m3-switch.checked .m3-switch-thumb svg.icon-check {
+      opacity: 1;
+    }
+
+    /* Authentic Material 3 Thick Pill Slider */
+    .m3-slider-wrap {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="range"].m3-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--md-surface-container-high);
+      outline: none;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    input[type="range"].m3-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 40px;
+      background: var(--md-primary);
+      box-shadow: -406px 0 0 400px var(--md-primary);
+      cursor: pointer;
+    }
+
+    /* Smooth View Transitions */
+    .view-screen {
+      animation: slideIn 0.22s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes popEgg {
+      0% { transform: scale(0.85) rotate(-6deg); opacity: 0; }
+      60% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .easter-egg-pop {
+      animation: popEgg 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    }
+  </style>
+</head>
+<body data-palette="sky">
+  <!-- Simulated Screen Brightness Overlay -->
+  <div id="brightness-overlay"></div>
+
+  <!-- Main App Container -->
+  <div id="app" class="max-w-lg mx-auto min-h-screen pb-12 px-4 pt-3 relative">
+    <!-- Dynamic Content Rendered by JS -->
+  </div>
+
+  <!-- Toast Snackbar (Replaces alert) -->
+  <div id="pixel-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-sm font-medium shadow-xl transition-all duration-300 opacity-0 pointer-events-none whitespace-nowrap"
+       style="background-color: var(--md-on-surface); color: var(--md-surface);">
+    Copied to clipboard
+  </div>
+
+  <!-- Android 16 Easter Egg Modal -->
+  <div id="easter-egg-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/75 backdrop-blur-md">
+    <div class="easter-egg-pop w-full max-w-xs rounded-[32px] p-7 text-center shadow-2xl"
+         style="background-color: var(--md-surface-container); border: 1px solid var(--md-outline);">
+      <div class="w-28 h-28 mx-auto mb-5 rounded-full flex items-center justify-center relative shadow-inner"
+           style="background: radial-gradient(circle at 30% 30%, var(--md-primary), var(--md-primary-container));">
+        <span class="text-4xl font-bold tracking-tighter" style="color: var(--md-on-primary);">16</span>
+        <div class="absolute -bottom-1 -right-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider"
+             style="background-color: var(--md-on-surface); color: var(--md-surface);">
+          Baklava
+        </div>
+      </div>
+      <h3 class="text-xl font-semibold mb-1">Android 16 • Pixel UI</h3>
+      <p class="text-xs mb-5" style="color: var(--md-on-surface-variant);">
+        cheetah • Material 3 Expressive Engine<br/>Running smoothly on Galaxy S25 Edge
+      </p>
+      <button onclick="closeEasterEgg()" class="w-full py-3 rounded-full font-semibold text-sm transition active:scale-95"
+              style="background-color: var(--md-primary); color: var(--md-on-primary);">
+        Awesome
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. STATE MANAGEMENT (PIXEL SETTINGS ENGINE)
+    // ==========================================
+    const state = {
+      currentPage: 'home', // 'home' or category id
+      searchQuery: '',
+      darkMode: true,
+      palette: 'sky', // 'sky', 'mint', 'lavender', 'peach'
+      easterEggTaps: 0,
+
+      // Interactive Settings Values
+      wifi: true,
+      wifiNetwork: 'Pixel_5G_Ultra',
+      mobileData: true,
+      airplaneMode: false,
+      hotspot: false,
+
+      bluetooth: true,
+      connectedDevice: 'Pixel Buds Pro 2',
+
+      dnd: false,
+      notifHistory: true,
+      bubbles: true,
+
+      batteryLevel: 87,
+      batterySaver: false,
+      adaptiveBattery: true,
+
+      volMedia: 72,
+      volCall: 85,
+      volRing: 65,
+      volAlarm: 90,
+      ringtone: 'The Big Adventure',
+      haptics: true,
+
+      brightness: 92,
+      smoothDisplay: true,
+      screenTimeout: '1 minute',
+
+      themedIcons: true,
+      lockClockStyle: 'Two-line stacked',
+
+      navMode: 'Gesture navigation',
+      devOptionsUnlocked: false
+    };
+
+    // Main Categories Metadata (Authentic Android 16 / Pixel Ordering & Colors)
+    const categories = [
+      {
+        id: 'network',
+        title: 'Network & internet',
+        subtitle: () => state.airplaneMode ? 'Airplane mode is on' : (state.wifi ? `${state.wifiNetwork}, 5G` : 'Mobile data, hotspot'),
+        icon: 'wifi',
+        iconBgDark: '#004A77',
+        iconFgDark: '#C2E7FF',
+        iconBgLight: '#C2E7FF',
+        iconFgLight: '#001D35'
+      },
+      {
+        id: 'connected',
+        title: 'Connected devices',
+        subtitle: () => state.bluetooth ? `${state.connectedDevice} • Active` : 'Bluetooth is off',
+        icon: 'devices_other',
+        iconBgDark: '#0F5223',
+        iconFgDark: '#C4EED0',
+        iconBgLight: '#C4EED0',
+        iconFgLight: '#072711'
+      },
+      {
+        id: 'apps',
+        title: 'Apps',
+        subtitle: () => 'Expressive Launcher, Pixel Control Center',
+        icon: 'apps',
+        iconBgDark: '#5B3F00',
+        iconFgDark: '#FFDEA3',
+        iconBgLight: '#FFDEA3',
+        iconFgLight: '#261900'
+      },
+      {
+        id: 'notifications',
+        title: 'Notifications',
+        subtitle: () => state.dnd ? 'Do Not Disturb is on' : 'Notification history, conversations',
+        icon: 'notifications',
+        iconBgDark: '#692910',
+        iconFgDark: '#FFDBCF',
+        iconBgLight: '#FFDBCF',
+        iconFgLight: '#380D00'
+      },
+      {
+        id: 'battery',
+        title: 'Battery',
+        subtitle: () => `${state.batteryLevel}% • About 1 day, 4 hr left`,
+        icon: 'battery_charging_full',
+        iconBgDark: '#125236',
+        iconFgDark: '#B8F3D4',
+        iconBgLight: '#B8F3D4',
+        iconFgLight: '#002113'
+      },
+      {
+        id: 'storage',
+        title: 'Storage',
+        subtitle: () => '27% used - 188 GB free',
+        icon: 'storage',
+        iconBgDark: '#4B3C6E',
+        iconFgDark: '#EADDFF',
+        iconBgLight: '#EADDFF',
+        iconFgLight: '#21005D'
+      },
+      {
+        id: 'sound',
+        title: 'Sound & vibration',
+        subtitle: () => `Volume, haptics, ${state.ringtone}`,
+        icon: 'volume_up',
+        iconBgDark: '#6B2446',
+        iconFgDark: '#FFD8E8',
+        iconBgLight: '#FFD8E8',
+        iconFgLight: '#3B001F'
+      },
+      {
+        id: 'display',
+        title: 'Display & touch',
+        subtitle: () => `${state.darkMode ? 'Dark theme' : 'Light theme'}, ${state.smoothDisplay ? '120 Hz' : '60 Hz'}, Material You`,
+        icon: 'brightness_6',
+        iconBgDark: '#5C4300',
+        iconFgDark: '#FFE08D',
+        iconBgLight: '#FFE08D',
+        iconFgLight: '#241A00'
+      },
+      {
+        id: 'wallpaper',
+        title: 'Wallpaper & style',
+        subtitle: () => `Colors, themed icons, ${state.lockClockStyle}`,
+        icon: 'palette',
+        iconBgDark: '#004F58',
+        iconFgDark: '#A8EFFA',
+        iconBgLight: '#A8EFFA',
+        iconFgLight: '#001F24'
+      },
+      {
+        id: 'security',
+        title: 'Security & privacy',
+        subtitle: () => 'App security, device lock, permissions',
+        icon: 'gpp_good',
+        iconBgDark: '#1E4C3E',
+        iconFgDark: '#BCECE0',
+        iconBgLight: '#BCECE0',
+        iconFgLight: '#002019'
+      },
+      {
+        id: 'system',
+        title: 'System',
+        subtitle: () => `Languages, ${state.navMode}, Android 16`,
+        icon: 'info',
+        iconBgDark: '#394756',
+        iconFgDark: '#D5E4F7',
+        iconBgLight: '#D5E4F7',
+        iconFgLight: '#0E1D2A'
+      },
+      {
+        id: 'about',
+        title: 'About phone',
+        subtitle: () => 'Pixel 7 Pro (cheetah) • Android 16',
+        icon: 'smartphone',
+        iconBgDark: '#0842A0',
+        iconFgDark: '#D3E3FD',
+        iconBgLight: '#D3E3FD',
+        iconFgLight: '#041E49'
+      }
+    ];
+
+    // Searchable Sub-items Index for Instant Search
+    const quickSearchIndex = [
+      { title: 'Wi-Fi', sub: 'Network & internet', target: 'network' },
+      { title: 'Bluetooth', sub: 'Connected devices', target: 'connected' },
+      { title: 'Expressive Launcher', sub: 'Apps • Default home app', target: 'apps' },
+      { title: 'Pixel Control Center', sub: 'Apps • Quick settings overlay', target: 'apps' },
+      { title: 'Do Not Disturb', sub: 'Notifications', target: 'notifications' },
+      { title: 'Battery Saver', sub: 'Battery', target: 'battery' },
+      { title: 'Ringtone (The Big Adventure)', sub: 'Sound & vibration', target: 'sound' },
+      { title: 'Dark theme', sub: 'Display & touch', target: 'display' },
+      { title: 'Smooth Display (120Hz)', sub: 'Display & touch', target: 'display' },
+      { title: 'Material You Color Palette', sub: 'Wallpaper & style', target: 'wallpaper' },
+      { title: 'Themed icons', sub: 'Wallpaper & style', target: 'wallpaper' },
+      { title: 'System navigation (Gestures)', sub: 'System', target: 'system' },
+      { title: 'Android version 16', sub: 'About phone • cheetah', target: 'about' },
+      { title: 'Build number', sub: 'About phone • Developer options', target: 'about' }
+    ];
+
+    // ==========================================
+    // 2. UI HELPER COMPONENTS
+    // ==========================================
+    function showToast(msg) {
+      const toast = document.getElementById('pixel-toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function renderSwitch(checked, onClickExpr) {
+      return `
+        <div role="switch" aria-checked="${checked}" onclick="event.stopPropagation(); ${onClickExpr}" class="m3-switch ${checked ? 'checked' : ''}">
+          <div class="m3-switch-thumb">
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopBar(title) {
+      return `
+        <div class="sticky top-0 z-30 pt-2 pb-3 mb-2 flex items-center gap-3" style="background-color: var(--md-surface);">
+          <button onclick="navigateTo('home')" class="w-11 h-11 rounded-full flex items-center justify-center transition active:scale-90"
+                  style="background-color: var(--md-surface-container);">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <h1 class="text-2xl font-semibold tracking-tight truncate">${title}</h1>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 3. THEME & PALETTE UPDATERS
+    // ==========================================
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      applyThemeToDOM();
+      render();
+    }
+
+    function setPalette(pal) {
+      state.palette = pal;
+      applyThemeToDOM();
+      render();
+      const names = { sky: 'Pixel Sky Blue', mint: 'Sage Mint', lavender: 'Lavender Purple', peach: 'Terracotta Peach' };
+      showToast(`Material You palette: ${names[pal]}`);
+    }
+
+    function applyThemeToDOM() {
+      const body = document.body;
+      if (state.darkMode) {
+        body.classList.remove('light-mode');
+        document.getElementById('meta-theme-color').setAttribute('content', '#131314');
+      } else {
+        body.classList.add('light-mode');
+        document.getElementById('meta-theme-color').setAttribute('content', '#F0F4F9');
+      }
+      body.setAttribute('data-palette', state.palette);
+      document.documentElement.style.setProperty('--screen-brightness', Math.max(0.35, state.brightness / 100));
+    }
+
+    function navigateTo(pageId) {
+      state.currentPage = pageId;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      render();
+      const input = document.getElementById('pixel-search-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function handleAndroidVersionTap() {
+      state.easterEggTaps++;
+      if (state.easterEggTaps >= 5) {
+        state.easterEggTaps = 0;
+        const modal = document.getElementById('easter-egg-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else if (state.easterEggTaps >= 2) {
+        showToast(`Tap ${5 - state.easterEggTaps} more times for Android 16 Easter egg`);
+      }
+    }
+
+    function closeEasterEgg() {
+      const modal = document.getElementById('easter-egg-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBuildTap() {
+      if (state.devOptionsUnlocked) {
+        showToast('No need, you are already a developer.');
+        return;
+      }
+      state.devOptionsUnlocked = true;
+      showToast('You are now a developer! (cheetah)');
+      render();
+    }
+
+    // ==========================================
+    // 4. SCREEN RENDERERS
+    // ==========================================
+    function renderHome() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      // Filter categories & quick items if searching
+      const filteredCats = categories.filter(c =>
+        c.title.toLowerCase().includes(q) || c.subtitle().toLowerCase().includes(q)
+      );
+
+      const matchedSubItems = q.length > 0
+        ? quickSearchIndex.filter(item => item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q))
+        : [];
+
+      return `
+        <div class="view-screen">
+          <!-- Top Bar with Pixel User Avatar -->
+          <div class="flex items-center justify-between pt-3 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide"
+                    style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">
+                Pixel • cheetah
+              </span>
+            </div>
+            <button onclick="navigateTo('about')" title="Google Account"
+                    class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-sm transition active:scale-90"
+                    style="background-color: var(--md-primary); color: var(--md-on-primary);">
+              G
+            </button>
+          </div>
+
+          <!-- Large Collapsing-Style Pixel Header -->
+          <h1 class="text-[36px] font-normal tracking-tight mt-2 mb-5 px-1">Settings</h1>
+
+          <!-- Prominent Material 3 Pill Search Bar -->
+          <div class="relative mb-6">
+            <div class="flex items-center gap-3 px-5 h-[54px] rounded-full shadow-sm transition"
+                 style="background-color: var(--md-surface-container-high);">
+              <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">search</span>
+              <input id="pixel-search-input"
+                     type="text"
+                     value="${state.searchQuery.replace(/"/g, '&quot;')}"
+                     oninput="handleSearch(this.value)"
+                     placeholder="Search settings"
+                     class="w-full bg-transparent outline-none text-[16px] placeholder-current"
+                     style="color: var(--md-on-surface);" />
+              ${state.searchQuery ? `
+                <button onclick="handleSearch('')" class="p-1 rounded-full">
+                  <span class="material-symbols-outlined text-lg">close</span>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Quick Search Sub-Item Matches -->
+          ${matchedSubItems.length > 0 ? `
+            <div class="mb-5">
+              <p class="text-xs font-semibold uppercase tracking-wider px-3 mb-2" style="color: var(--md-primary);">
+                Quick matches
+              </p>
+              <div class="pixel-card">
+                ${matchedSubItems.map((item, idx) => `
+                  ${idx > 0 ? '<div class="pixel-divider"></div>' : ''}
+                  <div onclick="navigateTo('${item.target}')" class="pixel-row">
+                    <div>
+                      <div class="font-medium text-[15px]">${item.title}</div>
+                      <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">${item.sub}</div>
+                    </div>
+                    <span class="material-symbols-outlined text-lg" style="color: var(--md-on-surface-variant);">chevron_right</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Main Settings Card List -->
+          ${filteredCats.length > 0 ? `
+            <div class="pixel-card shadow-sm">
+              ${filteredCats.map((cat, idx) => {
+                const bg = state.darkMode ? cat.iconBgDark : cat.iconBgLight;
+                const fg = state.darkMode ? cat.iconFgDark : cat.iconFgLight;
+                return `
+                  ${idx > 0 ? '<div class="pixel-divider"></div>' : ''}
+                  <div onclick="navigateTo('${cat.id}')" class="pixel-row gap-4">
+                    <div class="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0"
+                         style="background-color: ${bg}; color: ${fg};">
+                      <span class="material-symbols-outlined">${cat.icon}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[17px] font-medium leading-snug truncate">${cat.title}</div>
+                      <div class="text-[13.5px] mt-0.5 truncate" style="color: var(--md-on-surface-variant);">${cat.subtitle()}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="text-center py-14">
+              <span class="material-symbols-outlined text-4xl mb-2" style="color: var(--md-on-surface-variant);">search_off</span>
+              <p class="text-base font-medium">No settings found for "${state.searchQuery}"</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderNetwork() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Network & internet')}
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="state.wifi = !state.wifi; render();">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">wifi</span>
+                <div>
+                  <div class="text-[16px] font-medium">Internet</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">
+                    ${state.wifi ? `${state.wifiNetwork} • Connected` : 'Wi-Fi is turned off'}
+                  </div>
+                </div>
+              </div>
+              ${renderSwitch(state.wifi, 'state.wifi = !state.wifi; render();')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="showToast('SIM: 5G Ultra Wideband Active')">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">sim_card</span>
+                <div>
+                  <div class="text-[16px] font-medium">SIMs</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">5G Preferred • Active</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">chevron_right</span>
+            </div>
+          </div>
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="state.airplaneMode = !state.airplaneMode; if(state.airplaneMode){state.wifi=false;} render();">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">flight</span>
+                <div class="text-[16px] font-medium">Airplane mode</div>
+              </div>
+              ${renderSwitch(state.airplaneMode, 'state.airplaneMode = !state.airplaneMode; if(state.airplaneMode){state.wifi=false;} render();')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.hotspot = !state.hotspot; render();">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">wifi_tethering</span>
+                <div>
+                  <div class="text-[16px] font-medium">Hotspot & tethering</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">
+                    ${state.hotspot ? 'Pixel 7 Pro Hotspot • On' : 'Off'}
+                  </div>
+                </div>
+              </div>
+              ${renderSwitch(state.hotspot, 'state.hotspot = !state.hotspot; render();')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConnected() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Connected devices')}
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="state.bluetooth = !state.bluetooth; render();">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">bluetooth</span>
+                <div>
+                  <div class="text-[16px] font-medium">Bluetooth</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">
+                    ${state.bluetooth ? 'Visible as Pixel 7 Pro' : 'Off'}
+                  </div>
+                </div>
+              </div>
+              ${renderSwitch(state.bluetooth, 'state.bluetooth = !state.bluetooth; render();')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="showToast('Scanning for nearby Fast Pair devices...')">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">add</span>
+                <div class="text-[16px] font-medium">Pair new device</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-wider px-3 pt-1" style="color: var(--md-primary);">
+            Media & Audio Devices
+          </p>
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="state.connectedDevice = 'Pixel Buds Pro 2'; render(); showToast('Connected to Pixel Buds Pro 2');">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">
+                  <span class="material-symbols-outlined">headphones</span>
+                </div>
+                <div>
+                  <div class="text-[16px] font-medium">Pixel Buds Pro 2</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-primary);">Active • L 94% R 92% • Spatial Audio</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">settings</span>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.connectedDevice = 'Galaxy Watch Ultra'; render(); showToast('Switched active device to Galaxy Watch');">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background-color: var(--md-surface-container-high);">
+                  <span class="material-symbols-outlined">watch</span>
+                </div>
+                <div>
+                  <div class="text-[16px] font-medium">Pixel Watch 3</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Connected • 78% battery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderApps() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Apps')}
+
+          <div class="p-5 rounded-[26px] flex items-center gap-4" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">
+            <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+            <div>
+              <div class="font-semibold text-[15px]">Pixel App Stack Active</div>
+              <div class="text-xs opacity-90 mt-0.5">Expressive Launcher & Pixel Control Center are running smoothly.</div>
+            </div>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-wider px-3 pt-1" style="color: var(--md-primary);">
+            Default Apps
+          </p>
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="showToast('Default Home App: Expressive Launcher')">
+              <div>
+                <div class="text-[16px] font-medium">Home app</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-primary);">Expressive Launcher (Material 3)</div>
+              </div>
+              <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">check_circle</span>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="showToast('Quick Settings Shade: Unrestricted Battery')">
+              <div>
+                <div class="text-[16px] font-medium">Control Center Overlay</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-primary);">Pixel Quick Settings • Unrestricted</div>
+              </div>
+              <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">check_circle</span>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div>
+                <div class="text-[16px] font-medium">Phone & SMS app</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Phone by Google • Google Messages</div>
+              </div>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div>
+                <div class="text-[16px] font-medium">Digital assistant app</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Google Gemini</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotifications() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Notifications')}
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="state.dnd = !state.dnd; render();">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">do_not_disturb_on</span>
+                <div>
+                  <div class="text-[16px] font-medium">Do Not Disturb</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">
+                    ${state.dnd ? 'On • Silencing interruptions' : 'Off'}
+                  </div>
+                </div>
+              </div>
+              ${renderSwitch(state.dnd, 'state.dnd = !state.dnd; render();')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.notifHistory = !state.notifHistory; render();">
+              <div>
+                <div class="text-[16px] font-medium">Notification history</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Show recent and snoozed notifications</div>
+              </div>
+              ${renderSwitch(state.notifHistory, 'state.notifHistory = !state.notifHistory; render();')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.bubbles = !state.bubbles; render();">
+              <div>
+                <div class="text-[16px] font-medium">Bubbles</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Allow floating conversation bubbles</div>
+              </div>
+              ${renderSwitch(state.bubbles, 'state.bubbles = !state.bubbles; render();')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBattery() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Battery')}
+
+          <!-- Pixel Battery Hero Card -->
+          <div class="pixel-card p-6">
+            <div class="flex items-baseline justify-between mb-3">
+              <div class="text-5xl font-semibold tracking-tight" style="color: var(--md-primary);">${state.batteryLevel}%</div>
+              <div class="text-xs font-medium px-3 py-1 rounded-full" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">
+                About 1 day, 4 hr left
+              </div>
+            </div>
+            <!-- Thick Material 3 Progress Pill -->
+            <div class="w-full h-11 rounded-2xl overflow-hidden p-1" style="background-color: var(--md-surface-container-high);">
+              <div class="h-full rounded-xl transition-all duration-500 flex items-center justify-end pr-3"
+                   style="width: ${state.batteryLevel}%; background-color: var(--md-primary);">
+                <span class="material-symbols-outlined text-base" style="color: var(--md-on-primary);">bolt</span>
+              </div>
+            </div>
+            <div class="text-xs mt-3" style="color: var(--md-on-surface-variant);">
+              Screen time since last full charge: <strong>4 hr, 18 min</strong>
+            </div>
+          </div>
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="state.batterySaver = !state.batterySaver; render();">
+              <div>
+                <div class="text-[16px] font-medium">Battery Saver</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">
+                  ${state.batterySaver ? 'Active • Limits background activity' : 'Off'}
+                </div>
+              </div>
+              ${renderSwitch(state.batterySaver, 'state.batterySaver = !state.batterySaver; render();')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.adaptiveBattery = !state.adaptiveBattery; render();">
+              <div>
+                <div class="text-[16px] font-medium">Adaptive Battery</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Extend battery life based on your phone usage</div>
+              </div>
+              ${renderSwitch(state.adaptiveBattery, 'state.adaptiveBattery = !state.adaptiveBattery; render();')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStorage() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Storage')}
+
+          <div class="pixel-card p-6">
+            <div class="flex items-baseline justify-between mb-1">
+              <div class="text-4xl font-semibold" style="color: var(--md-primary);">68 GB</div>
+              <div class="text-sm" style="color: var(--md-on-surface-variant);">used of 256 GB</div>
+            </div>
+            <p class="text-xs mb-4" style="color: var(--md-on-surface-variant);">This device • UFS 4.0 High-Speed Storage</p>
+
+            <!-- Multi-segment Material You Storage Bar -->
+            <div class="w-full h-5 rounded-full overflow-hidden flex gap-1 p-0.5" style="background-color: var(--md-surface-container-high);">
+              <div style="width: 12%; background-color: var(--md-primary);" class="h-full rounded-l-full" title="Apps"></div>
+              <div style="width: 7%; background-color: #81C995;" class="h-full" title="Photos & Videos"></div>
+              <div style="width: 8%; background-color: #F28B82;" class="h-full rounded-r-full" title="System"></div>
+            </div>
+          </div>
+
+          <div class="pixel-card">
+            <div class="pixel-row">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">apps</span>
+                <div class="text-[16px] font-medium">Apps</div>
+              </div>
+              <span class="text-sm font-medium" style="color: var(--md-on-surface-variant);">31 GB</span>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: #81C995;">image</span>
+                <div class="text-[16px] font-medium">Images & Videos</div>
+              </div>
+              <span class="text-sm font-medium" style="color: var(--md-on-surface-variant);">18 GB</span>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: #F28B82;">android</span>
+                <div class="text-[16px] font-medium">System (Android 16)</div>
+              </div>
+              <span class="text-sm font-medium" style="color: var(--md-on-surface-variant);">19 GB</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSound() {
+      const ringtones = ['The Big Adventure', 'Your New Adventure', 'Eureka', 'Copycat'];
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Sound & vibration')}
+
+          <!-- Material 3 Thick Pill Volume Sliders -->
+          <div class="pixel-card p-5 space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2.5 text-sm font-medium">
+                  <span class="material-symbols-outlined text-lg" style="color: var(--md-primary);">music_note</span>
+                  Media volume
+                </div>
+                <span class="text-xs font-semibold" style="color: var(--md-primary);">${state.volMedia}%</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.volMedia}"
+                     oninput="state.volMedia = this.value; this.parentElement.querySelector('span.text-xs').textContent = this.value + '%';"
+                     class="m3-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2.5 text-sm font-medium">
+                  <span class="material-symbols-outlined text-lg" style="color: var(--md-primary);">call</span>
+                  Call volume
+                </div>
+                <span class="text-xs font-semibold" style="color: var(--md-primary);">${state.volCall}%</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.volCall}"
+                     oninput="state.volCall = this.value; this.parentElement.querySelector('span.text-xs').textContent = this.value + '%';"
+                     class="m3-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2.5 text-sm font-medium">
+                  <span class="material-symbols-outlined text-lg" style="color: var(--md-primary);">notifications_active</span>
+                  Ring & notification volume
+                </div>
+                <span class="text-xs font-semibold" style="color: var(--md-primary);">${state.volRing}%</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.volRing}"
+                     oninput="state.volRing = this.value; this.parentElement.querySelector('span.text-xs').textContent = this.value + '%';"
+                     class="m3-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2.5 text-sm font-medium">
+                  <span class="material-symbols-outlined text-lg" style="color: var(--md-primary);">alarm</span>
+                  Alarm volume
+                </div>
+                <span class="text-xs font-semibold" style="color: var(--md-primary);">${state.volAlarm}%</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.volAlarm}"
+                     oninput="state.volAlarm = this.value; this.parentElement.querySelector('span.text-xs').textContent = this.value + '%';"
+                     class="m3-slider" />
+            </div>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-wider px-3 pt-1" style="color: var(--md-primary);">
+            Pixel Sounds & Haptics
+          </p>
+          <div class="pixel-card">
+            ${ringtones.map((tone, i) => `
+              ${i > 0 ? '<div class="pixel-divider"></div>' : ''}
+              <div class="pixel-row" onclick="state.ringtone = '${tone}'; render(); showToast('Ringtone set to ${tone}');">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined" style="color: ${state.ringtone === tone ? 'var(--md-primary)' : 'var(--md-on-surface-variant)'};">
+                    ${state.ringtone === tone ? 'radio_button_checked' : 'radio_button_unchecked'}
+                  </span>
+                  <div class="text-[15px] font-medium">${tone}</div>
+                </div>
+                ${tone === 'The Big Adventure' ? '<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">Pixel Default</span>' : ''}
+              </div>
+            `).join('')}
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.haptics = !state.haptics; render();">
+              <div>
+                <div class="text-[16px] font-medium">Vibration & haptics</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Crisp Pixel adaptive touch feedback</div>
+              </div>
+              ${renderSwitch(state.haptics, 'state.haptics = !state.haptics; render();')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDisplay() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Display & touch')}
+
+          <!-- Interactive Live Brightness Slider -->
+          <div class="pixel-card p-5">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2.5 text-sm font-medium">
+                <span class="material-symbols-outlined text-lg" style="color: var(--md-primary);">light_mode</span>
+                Brightness level
+              </div>
+              <span id="bright-label" class="text-xs font-semibold" style="color: var(--md-primary);">${state.brightness}%</span>
+            </div>
+            <input type="range" min="35" max="100" value="${state.brightness}"
+                   oninput="state.brightness = this.value; document.getElementById('bright-label').textContent = this.value + '%'; applyThemeToDOM();"
+                   class="m3-slider" />
+          </div>
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="toggleDarkMode()">
+              <div>
+                <div class="text-[16px] font-medium">Dark theme</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">
+                  ${state.darkMode ? 'On • Pure Pixel charcoal surface' : 'Off • Clean Material You light surface'}
+                </div>
+              </div>
+              ${renderSwitch(state.darkMode, 'toggleDarkMode()')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.smoothDisplay = !state.smoothDisplay; render();">
+              <div>
+                <div class="text-[16px] font-medium">Smooth Display</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">
+                  ${state.smoothDisplay ? 'Automatically raises refresh rate up to 120 Hz' : 'Locked at 60 Hz'}
+                </div>
+              </div>
+              ${renderSwitch(state.smoothDisplay, 'state.smoothDisplay = !state.smoothDisplay; render();')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="navigateTo('wallpaper')">
+              <div>
+                <div class="text-[16px] font-medium">Material You Colors & Style</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-primary);">Customize dynamic wallpaper palette</div>
+              </div>
+              <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">chevron_right</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWallpaper() {
+      const palettes = [
+        { id: 'sky', name: 'Pixel Sky', swatch: '#A8C7FA', ring: '#0842A0' },
+        { id: 'mint', name: 'Sage Mint', swatch: '#A6F2D1', ring: '#005138' },
+        { id: 'lavender', name: 'Lavender', swatch: '#D3BCFD', ring: '#4F378B' },
+        { id: 'peach', name: 'Terracotta', swatch: '#FFB59D', ring: '#7F2B07' }
+      ];
+
+      return `
+        <div class="view-screen space-y-5">
+          ${renderTopBar('Wallpaper & style')}
+
+          <!-- Dual Pixel Lock Screen + Home Screen Preview Cards -->
+          <div class="grid grid-cols-2 gap-3 px-2">
+            <!-- Lock Screen Preview -->
+            <div class="aspect-[9/17] rounded-[28px] p-4 flex flex-col justify-between relative overflow-hidden shadow-md"
+                 style="background: linear-gradient(155deg, var(--md-primary-container), var(--md-surface-container-high)); border: 2px solid var(--md-outline);">
+              <div class="text-[10px] font-semibold opacity-80">Fri, Dec 18</div>
+              <div class="my-auto text-center">
+                <div class="text-5xl font-bold leading-none tracking-tight" style="color: var(--md-primary);">02</div>
+                <div class="text-5xl font-bold leading-none tracking-tight mt-1" style="color: var(--md-on-primary-container);">51</div>
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background-color: var(--md-surface-container);">
+                  <span class="material-symbols-outlined text-sm">flashlight_on</span>
+                </div>
+                <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background-color: var(--md-surface-container);">
+                  <span class="material-symbols-outlined text-sm">photo_camera</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Home Screen Preview -->
+            <div class="aspect-[9/17] rounded-[28px] p-4 flex flex-col justify-between relative overflow-hidden shadow-md"
+                 style="background: linear-gradient(165deg, var(--md-surface-container-high), var(--md-primary-container)); border: 2px solid var(--md-outline);">
+              <div>
+                <div class="text-[11px] font-semibold">Fri, Dec 18</div>
+                <div class="text-[10px] opacity-80 flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-outlined text-xs">sunny</span> 21°C
+                </div>
+              </div>
+
+              <!-- 4x2 Mini Material You App Icons -->
+              <div class="grid grid-cols-4 gap-2 my-auto">
+                ${Array(8).fill(0).map(() => `
+                  <div class="aspect-square rounded-full flex items-center justify-center"
+                       style="background-color: ${state.themedIcons ? 'var(--md-primary-container)' : '#ffffff'}; color: ${state.themedIcons ? 'var(--md-on-primary-container)' : '#1f1f1f'};">
+                    <div class="w-2.5 h-2.5 rounded-full" style="background-color: currentColor;"></div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Pixel Bottom Search Pill -->
+              <div class="h-7 rounded-full px-2.5 flex items-center justify-between" style="background-color: var(--md-surface-container);">
+                <span class="text-[10px] font-bold" style="color: var(--md-primary);">G</span>
+                <span class="material-symbols-outlined text-xs">mic</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Material You Palette Selector -->
+          <div class="pixel-card p-5">
+            <div class="text-sm font-semibold mb-4">Wallpaper colors (Material You)</div>
+            <div class="grid grid-cols-4 gap-3">
+              ${palettes.map(p => {
+                const active = state.palette === p.id;
+                return `
+                  <button onclick="setPalette('${p.id}')" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center transition-transform active:scale-90"
+                         style="background-color: ${p.swatch}; outline: ${active ? '3px solid var(--md-on-surface)' : 'none'}; outline-offset: 3px;">
+                      ${active ? `<span class="material-symbols-outlined font-bold" style="color: ${p.ring};">check</span>` : ''}
+                    </div>
+                    <span class="text-xs font-medium">${p.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="toggleDarkMode()">
+              <div class="text-[16px] font-medium">Dark theme</div>
+              ${renderSwitch(state.darkMode, 'toggleDarkMode()')}
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="state.themedIcons = !state.themedIcons; render();">
+              <div>
+                <div class="text-[16px] font-medium">Themed icons</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Apply wallpaper colors to Expressive Launcher icons</div>
+              </div>
+              ${renderSwitch(state.themedIcons, 'state.themedIcons = !state.themedIcons; render();')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSecurity() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('Security & privacy')}
+
+          <div class="p-5 rounded-[26px] flex items-center gap-4" style="background-color: #125236; color: #B8F3D4;">
+            <span class="material-symbols-outlined text-3xl">verified_user</span>
+            <div>
+              <div class="font-semibold text-[16px]">Device looks good</div>
+              <div class="text-xs opacity-90 mt-0.5">No security issues found across your apps or settings</div>
+            </div>
+          </div>
+
+          <div class="pixel-card">
+            <div class="pixel-row">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">fingerprint</span>
+                <div>
+                  <div class="text-[16px] font-medium">Device unlock</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Fingerprint & Face Unlock active</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">chevron_right</span>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="showToast('Google Play system update: December 2026')">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">system_update</span>
+                <div>
+                  <div class="text-[16px] font-medium">Google Play system update</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">December 1, 2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSystem() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('System')}
+
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="state.navMode = state.navMode === 'Gesture navigation' ? '3-button navigation' : 'Gesture navigation'; render(); showToast('Switched to ' + state.navMode);">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">swipe_up</span>
+                <div>
+                  <div class="text-[16px] font-medium">Navigation mode</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-primary);">${state.navMode} (Tap to switch)</div>
+                </div>
+              </div>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-on-surface-variant);">translate</span>
+                <div>
+                  <div class="text-[16px] font-medium">Languages</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">English (United States)</div>
+                </div>
+              </div>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="showToast('Your Pixel system is up to date (Android 16)')">
+              <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined" style="color: var(--md-primary);">system_update_alt</span>
+                <div>
+                  <div class="text-[16px] font-medium">System update</div>
+                  <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Updated to Android 16</div>
+                </div>
+              </div>
+            </div>
+            ${state.devOptionsUnlocked ? `
+              <div class="pixel-divider"></div>
+              <div class="pixel-row" onclick="showToast('Developer options active for cheetah')">
+                <div class="flex items-center gap-4">
+                  <span class="material-symbols-outlined" style="color: var(--md-primary);">code</span>
+                  <div>
+                    <div class="text-[16px] font-medium">Developer options</div>
+                    <div class="text-xs mt-0.5" style="color: var(--md-primary);">Unlocked • USB debugging & Animator scale</div>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="view-screen space-y-4">
+          ${renderTopBar('About phone')}
+
+          <!-- Authentic Google Pixel Hardware Hero Banner -->
+          <div class="pixel-card p-6 text-center">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full flex items-center justify-center"
+                 style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">
+              <span class="material-symbols-outlined text-3xl">smartphone</span>
+            </div>
+            <h2 class="text-2xl font-semibold">Pixel 7 Pro</h2>
+            <p class="text-xs mt-1 font-mono" style="color: var(--md-primary);">Codename: cheetah • Model: GP4BC</p>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-wider px-3 pt-1" style="color: var(--md-primary);">
+            Basic info
+          </p>
+          <div class="pixel-card">
+            <div class="pixel-row">
+              <div>
+                <div class="text-[15px] font-medium">Device name</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Pixel 7 Pro (cheetah)</div>
+              </div>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div>
+                <div class="text-[15px] font-medium">Phone number (SIM slot 1)</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">+964 770 ••• ••42</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-wider px-3 pt-1" style="color: var(--md-primary);">
+            Device details (Tap Android version 5x)
+          </p>
+          <div class="pixel-card">
+            <div class="pixel-row" onclick="handleAndroidVersionTap()">
+              <div>
+                <div class="text-[16px] font-medium">Android version</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-primary); font-weight: 600;">16 (Material 3 Expressive)</div>
+              </div>
+              <span class="material-symbols-outlined" style="color: var(--md-primary);">touch_app</span>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div>
+                <div class="text-[15px] font-medium">Processor</div>
+                <div class="text-xs mt-0.5" style="color: var(--md-on-surface-variant);">Google Tensor G2 (cheetah) / Snapdragon 8 Elite</div>
+              </div>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row">
+              <div>
+                <div class="text-[15px] font-medium">Kernel version</div>
+                <div class="text-xs mt-0.5 font-mono" style="color: var(--md-on-surface-variant);">5.10.218-android16-cheetah-gki</div>
+              </div>
+            </div>
+            <div class="pixel-divider"></div>
+            <div class="pixel-row" onclick="handleBuildTap()">
+              <div>
+                <div class="text-[15px] font-medium">Build number</div>
+                <div class="text-xs mt-0.5 font-mono" style="color: var(--md-on-surface-variant);">BP2A.250605.031.A2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 5. MAIN RENDER ROUTER
+    // ==========================================
+    function render() {
+      const app = document.getElementById('app');
+      switch (state.currentPage) {
+        case 'network': app.innerHTML = renderNetwork(); break;
+        case 'connected': app.innerHTML = renderConnected(); break;
+        case 'apps': app.innerHTML = renderApps(); break;
+        case 'notifications': app.innerHTML = renderNotifications(); break;
+        case 'battery': app.innerHTML = renderBattery(); break;
+        case 'storage': app.innerHTML = renderStorage(); break;
+        case 'sound': app.innerHTML = renderSound(); break;
+        case 'display': app.innerHTML = renderDisplay(); break;
+        case 'wallpaper': app.innerHTML = renderWallpaper(); break;
+        case 'security': app.innerHTML = renderSecurity(); break;
+        case 'system': app.innerHTML = renderSystem(); break;
+        case 'about': app.innerHTML = renderAbout(); break;
+        default: app.innerHTML = renderHome(); break;
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyThemeToDOM();
+      render();
+    });
+  </script>
+</body>
+</html>
